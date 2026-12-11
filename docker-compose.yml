@@ -8,10 +8,10 @@ services:
       - "8080:8080"
     environment:
       - SPRING_PROFILES_ACTIVE=prod
-      - DB_URL=jdbc:postgresql://db:5432/osonish_db
+      - DB_URL=jdbc:postgresql://db:5432/osonish_db?currentSchema=public
       - DB_USERNAME=${DB_USERNAME:-postgres}
       - DB_PASSWORD=${DB_PASSWORD:-postgres}
-      - JWT_SECRET=${JWT_SECRET:-dGhpcy1pcy1hLXZlcnktc2VjdXJlLWtleS1mb3Itand0LXRva2Vucy1vc29uaXNoLXBsYXRmb3Jt}
+      - JWT_SECRET=${JWT_SECRET:?Set JWT_SECRET in .env (min 32 characters)}
       - JWT_EXPIRATION=${JWT_EXPIRATION:-86400000}
       - REDIS_HOST=redis
       - REDIS_PORT=6379

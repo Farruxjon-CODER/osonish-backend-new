@@ -73,17 +73,19 @@ docker compose up --build
 ```
 
 The API starts on `http://localhost:8080` together with PostgreSQL and Redis.
-Set `DB_USERNAME`, `DB_PASSWORD` and `JWT_SECRET` in your environment (or a `.env` file) before running in production.
+Copy `.env.example` to `.env` and set `DB_PASSWORD` and `JWT_SECRET` first: Compose refuses to start without a JWT secret.
 
 ### Locally
 
 Requirements: JDK 17, PostgreSQL running with a database named `osonish_db`.
 
 ```bash
+export DB_PASSWORD=your_db_password
+export JWT_SECRET=$(openssl rand -hex 32)
 ./mvnw spring-boot:run
 ```
 
-Database connection and JWT settings are in `src/main/resources/application.properties`.
+All secrets are read from environment variables (see `.env.example`); nothing sensitive is stored in the repository.
 
 ## 👤 Author
 
